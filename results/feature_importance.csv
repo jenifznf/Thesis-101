@@ -1,0 +1,15 @@
+feature,importance,importance_pct
+temperature_c,0.55300254,55.3
+it_load_kw,0.44013608,44.01
+loc_Kathmandu,0.0009196054,0.09
+loc_Kavre,0.0007883615,0.08
+month,0.000753431,0.08
+hour,0.0007452859,0.07
+loc_Ilam,0.00072298385,0.07
+altitude_m,0.0006669367,0.07
+pressure_hpa,0.00061497814,0.06
+humidity_pct,0.0006097939,0.06
+wind_speed_ms,0.0006036183,0.06
+loc_Pokhara,0.00043643292,0.04
+loc_Hetauda,0.0,0.0
+loc_Mustang,0.0,0.0

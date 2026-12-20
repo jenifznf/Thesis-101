@@ -1,0 +1,4 @@
+Model,R2,MAE (kWh),RMSE (kWh)
+Random Forest,0.9957,35.131,77.453
+XGBoost,0.9955,36.464,79.43
+Linear Regression,0.5387,615.04,802.195

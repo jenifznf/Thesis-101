@@ -1,0 +1,8 @@
+scenario,cooling_cost_usd_per_year,five_year_cost_usd,five_year_saving_vs_kathmandu_usd
+"Nepal, Kathmandu, retail tariff",173000.0,865000.0,0.0
+"Nepal, Kathmandu, dedicated tariff scenario",116000.0,580000.0,-285000.0
+"Nepal, Mustang, retail tariff",72000.0,360000.0,-505000.0
+"Nepal, Hetauda, retail tariff",308000.0,1540000.0,675000.0
+India (Delhi),624000.0,3120000.0,2255000.0
+Asia Pacific (Singapore),952000.0,4760000.0,3895000.0
+"USA (Ashburn, Virginia)",345000.0,1725000.0,860000.0
