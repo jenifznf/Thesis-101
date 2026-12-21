@@ -1,5 +1,5 @@
 Source,Kathmandu annual PUE,DataWorld PUE,Model lower by (%)
 Linear Regression,1.327,1.35 to 1.4,1.7 to 5.2
-Random Forest,1.323,1.35 to 1.4,2.0 to 5.5
-XGBoost,1.3240000009536743,1.35 to 1.4,1.9 to 5.4
+Random Forest,1.325,1.35 to 1.4,1.9 to 5.4
+XGBoost,1.324,1.35 to 1.4,1.9 to 5.4
 Thesis formula,1.324,1.35 to 1.4,1.9 to 5.4

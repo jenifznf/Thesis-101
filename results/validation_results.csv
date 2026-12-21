@@ -1,4 +1,4 @@
 Model,CV R2 mean,CV R2 std,Train R2,Test R2,Gap (train - test)
 Linear Regression,0.5386,0.0057,0.5392,0.5387,0.0005
-Random Forest,0.996,0.0001,0.9994,0.9957,0.0037
-XGBoost,0.9955,0.0001,0.9989,0.9955,0.0034
+Random Forest,0.9962,0.0001,0.9974,0.9959,0.0015
+XGBoost,0.9962,0.0001,0.9968,0.996,0.0008

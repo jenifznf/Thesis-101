@@ -48,8 +48,14 @@ NOISE_SD = 0.05                       # 5% multiplicative measurement noise
 
 # ---------------------------------------------------------------- modelling (Steps 3 to 6)
 TEST_SIZE = 0.20                      # 80% train / 20% test
-N_ESTIMATORS = 200                    # trees in Random Forest and XGBoost
 CV_FOLDS = 5
+# Final model settings, chosen by hyperparameter tuning (src/tune_models.py:
+# randomised search, 5-fold CV on the training data). Both reach CV R2 0.9962,
+# the noise ceiling. The untuned starting point was 200 trees + library defaults.
+RF_PARAMS = {"n_estimators": 100, "max_depth": 10, "min_samples_leaf": 5, "max_features": 1.0}
+XGB_PARAMS = {"n_estimators": 600, "learning_rate": 0.05, "max_depth": 3, "subsample": 0.8,
+              "colsample_bytree": 1.0, "min_child_weight": 5}
+BASELINE_N_ESTIMATORS = 200           # untuned baseline, kept for the tuning comparison
 NUMERIC_FEATURES = ["temperature_c", "humidity_pct", "pressure_hpa", "wind_speed_ms",
                     "altitude_m", "it_load_kw", "hour", "month"]
 TARGET = "cooling_energy_kwh"

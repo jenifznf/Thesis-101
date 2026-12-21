@@ -1,8 +1,8 @@
 scenario,annual_pue,cooling_GWh_per_year,cooling_cost_usd_per_year,co2_tonnes_per_year,kathmandu_cheaper_by_pct
-"Nepal, Kathmandu, retail tariff",1.323,2.84,173000.0,68.1,0.0
-"Nepal, Kathmandu, dedicated tariff scenario",1.323,2.84,116000.0,68.1,-49.1
-"Nepal, Mustang, retail tariff",1.135,1.19,72000.0,28.5,-140.3
-"Nepal, Hetauda, retail tariff",1.574,5.04,308000.0,121.0,43.8
-India (Delhi),1.658,5.78,624000.0,4092.1,72.3
-Asia Pacific (Singapore),1.903,7.93,952000.0,4545.0,81.8
-"USA (Ashburn, Virginia)",1.291,2.56,345000.0,894.7,49.9
+"Nepal, Kathmandu, retail tariff",1.324,2.85,174000.0,68.3,0.0
+"Nepal, Kathmandu, dedicated tariff scenario",1.324,2.85,117000.0,68.3,-48.7
+"Nepal, Mustang, retail tariff",1.134,1.18,72000.0,28.2,-141.7
+"Nepal, Hetauda, retail tariff",1.574,5.04,308000.0,121.0,43.5
+India (Delhi),1.658,5.78,624000.0,4092.1,72.1
+Asia Pacific (Singapore),1.903,7.93,952000.0,4545.0,81.7
+"USA (Ashburn, Virginia)",1.291,2.56,345000.0,894.7,49.6

@@ -11,6 +11,7 @@ Step 7 (predict) is interactive: run  python src/predict.py  afterwards.
 Options:
     --refetch     download the weather again even if it exists
     --skip-cv     skip Step 6 (cross-validation is the slowest step)
+    --tune        also run Step 11, hyperparameter tuning (about 5-15 minutes)
 """
 
 import argparse
@@ -20,13 +21,14 @@ import pandas as pd
 
 import config
 from src import (cost_carbon, evaluate, fetch_weather, generate_dataset, make_charts,
-                 preprocess, site_validation, train_models, validate)
+                 preprocess, site_validation, train_models, tune_models, validate)
 
 
 def main():
     parser = argparse.ArgumentParser(description="Nepal data centre cooling-energy ML pipeline")
     parser.add_argument("--refetch", action="store_true", help="download the weather again")
     parser.add_argument("--skip-cv", action="store_true", help="skip Step 6 (cross-validation)")
+    parser.add_argument("--tune", action="store_true", help="also run Step 11, hyperparameter tuning")
     args = parser.parse_args()
 
     start = time.time()
@@ -39,6 +41,8 @@ def main():
     if not args.skip_cv:
         steps.append(validate)
     steps += [site_validation, cost_carbon, make_charts]
+    if args.tune and not args.skip_cv:          # tuning compares against the Step 6 CV scores
+        steps.append(tune_models)
     for step in steps:
         t0 = time.time()
         step.run()

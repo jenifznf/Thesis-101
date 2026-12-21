@@ -9,13 +9,14 @@ Jenif Shrestha (18030942)
 
 **Hypothesis.** Random Forest and XGBoost will be more accurate (higher R2, lower MAE and RMSE, same ranking under 5-fold cross-validation), because cooling energy switches between free cooling and compressor operation at about 22 C and depends on temperature x IT load, which a linear model cannot represent.
 
-**Approach.** Real hourly 2024 weather for six sites (Open-Meteo / ERA5, 52,704 hours), simulated IT load, and a cooling label from a two-zone PUE model. Three models are trained on 80% of the hours and tested on the remaining 20%.
+**Approach.** Real hourly 2024 weather for six sites (Open-Meteo / ERA5, 52,704 hours), simulated IT load, and a cooling label from a two-zone PUE model. Three models are trained on 80% of the hours and tested on the remaining 20%; the tree models' settings are chosen by hyperparameter tuning.
 
 ## How to run
 
 ```bash
 pip install -r requirements.txt
 python run_pipeline.py      # all steps, about 1-2 minutes, prints a summary
+python run_pipeline.py --tune   # also repeats the hyperparameter search (about 5 minutes)
 python src/predict.py       # predict for your own inputs
 streamlit run app/app.py    # dashboard
 ```
@@ -28,7 +29,7 @@ Trained models are not stored here because of their size; `run_pipeline.py` rebu
 config.py            settings (seed, 22 C switch, split, tariffs)
 run_pipeline.py      runs all steps in order
 src/                 fetch_weather, generate_dataset, preprocess, train_models, evaluate,
-                     validate, predict, site_validation, cost_carbon, make_charts
+                     validate, predict, site_validation, cost_carbon, make_charts, tune_models
 app/                 Streamlit dashboard
 data/raw/            weather data
 results/             output tables (CSV)
@@ -51,7 +52,9 @@ Bin method: NREL (Metzger et al.) and LBNL (Tschudi et al., 2013). The 22 C swit
 
 <img src="figures/fig04_pue_model.png" width="70%" alt="Two-zone PUE model">
 
-**Models.** Linear Regression (baseline), Random Forest (200 trees), XGBoost (200 trees), on 14 inputs: temperature, humidity, pressure, wind speed, altitude, IT load, hour, month and one-hot location.
+**Models.** Linear Regression (baseline), Random Forest and XGBoost, on 14 inputs: temperature, humidity, pressure, wind speed, altitude, IT load, hour, month and one-hot location.
+
+**Tuning.** Randomised search scored by 5-fold cross-validation on the training data only (12 Random Forest and 20 XGBoost configurations). Final settings: Random Forest 100 trees, max depth 10, min samples per leaf 5; XGBoost 600 trees, learning rate 0.05, max depth 3, subsample 0.8, min child weight 5.
 
 **Evaluation.** R2, MAE and RMSE on the test set; 5-fold cross-validation; train vs test R2 (overfitting); noise ceiling; R2 per location.
 
@@ -59,11 +62,20 @@ Bin method: NREL (Metzger et al.) and LBNL (Tschudi et al., 2013). The 22 C swit
 
 | Model | Test R2 | MAE (kWh) | RMSE (kWh) | 5-fold CV R2 | Train - test R2 |
 |---|---|---|---|---|---|
-| Random Forest | 0.9957 | 35.13 | 77.45 | 0.9960 +/- 0.0001 | 0.0037 |
-| XGBoost | 0.9955 | 36.46 | 79.43 | 0.9955 +/- 0.0001 | 0.0034 |
+| XGBoost | 0.9960 | 34.57 | 74.91 | 0.9962 +/- 0.0001 | 0.0008 |
+| Random Forest | 0.9959 | 34.26 | 75.63 | 0.9962 +/- 0.0001 | 0.0015 |
 | Linear Regression | 0.5387 | 615.04 | 802.20 | 0.5386 +/- 0.0057 | 0.0005 |
 
-The hypothesis is supported: the tree models are about 17 times more accurate in MAE, stable across folds and not overfitted. The noise ceiling (best possible R2) is 0.9962. Feature importance: temperature 55%, IT load 44%.
+The hypothesis is supported: the tree models are about 18 times more accurate in MAE, stable across folds and not overfitted. Their cross-validated R2 equals the noise ceiling (best possible R2, 0.9962). Feature importance: temperature 62%, IT load 38%.
+
+**Tuning effect.** Compared with the untuned models (200 trees, library defaults):
+
+| Model | Untuned test R2 | Tuned test R2 | Untuned MAE | Tuned MAE | Model size |
+|---|---|---|---|---|---|
+| Random Forest | 0.9957 | 0.9959 | 35.13 | 34.26 | 212.5 MB to 4.8 MB |
+| XGBoost | 0.9955 | 0.9960 | 36.46 | 34.57 | 0.3 MB to 0.1 MB |
+
+The gain is small because the untuned models were already near the ceiling, so the result does not depend on the settings; limiting tree depth made the Random Forest about 44 times smaller and twice as fast.
 
 <img src="figures/fig07_actual_vs_predicted.png" width="90%" alt="Actual vs predicted">
 
@@ -83,7 +95,7 @@ The label is formula-based, not measured; humidity is not modelled; the switch a
 
 - Cooling equation replaced by a cited two-zone model with a step-by-step derivation (thesis 4.4)
 - Hypothesis made specific and testable (thesis 1.3)
-- Cross-validation, overfitting check and per-location results added (thesis 6.2, 6.4)
+- Cross-validation, overfitting check, hyperparameter tuning and per-location results added (thesis 4.7, 6.2, 6.4)
 - Site visit validation added (thesis 6.5); limitations expanded (thesis 8.2)
 
-**In progress:** hyperparameter tuning, sensitivity tests (27 C switch, free-cooling PUE 1.37).
+**In progress:** sensitivity tests (27 C switch, free-cooling PUE 1.37).

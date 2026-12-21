@@ -19,7 +19,7 @@ from src.evaluate import load_models  # noqa: E402
 
 def annual_pue(group, cols, it_kw):
     it_energy = it_kw * len(group)
-    out = {c: round(1 + group[c].sum() / it_energy, 3) for c in cols}
+    out = {c: round(float(1 + group[c].sum() / it_energy), 3) for c in cols}   # float(): XGBoost returns float32
     out["free_cooling_hours_pct"] = round(100 * (group["temperature_c"] <= config.FREE_COOLING_MAX_C).mean(), 1)
     out["mean_temperature_c"] = round(group["temperature_c"].mean(), 1)
     return pd.Series(out)
