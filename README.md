@@ -17,6 +17,7 @@ Jenif Shrestha (18030942)
 pip install -r requirements.txt
 python run_pipeline.py      # all steps, about 1-2 minutes, prints a summary
 python run_pipeline.py --tune   # also repeats the hyperparameter search (about 5 minutes)
+python run_pipeline.py --sensitivity   # also runs the sensitivity tests (about 1-2 minutes)
 python src/predict.py       # predict for your own inputs
 streamlit run app/app.py    # dashboard
 ```
@@ -29,7 +30,7 @@ Trained models are not stored here because of their size; `run_pipeline.py` rebu
 config.py            settings (seed, 22 C switch, split, tariffs)
 run_pipeline.py      runs all steps in order
 src/                 fetch_weather, generate_dataset, preprocess, train_models, evaluate,
-                     validate, predict, site_validation, cost_carbon, make_charts, tune_models
+                     validate, predict, site_validation, cost_carbon, make_charts, tune_models, sensitivity
 app/                 Streamlit dashboard
 data/raw/            weather data
 results/             output tables (CSV)
@@ -87,6 +88,19 @@ The gain is small because the untuned models were already near the ceiling, so t
 
 **Cost and carbon, 1 MW.** Cooling in Kathmandu costs about 72% less than Delhi, 82% less than Singapore and 50% less than Ashburn (USA), with 92 to 98% lower emissions. Against Ashburn the advantage comes from the tariff and hydropower grid rather than climate.
 
+**Sensitivity tests.** The switch point and free-cooling PUE are design choices, so the analysis was repeated with alternatives (same hours, noise, split and model settings):
+
+| Scenario | RF / XGB test R2 | Linear Regression R2 | Kathmandu annual PUE | Site ranking | Kathmandu cheaper than Delhi / Singapore / Ashburn |
+|---|---|---|---|---|---|
+| Base: 22 C, PUE 1.10 | 0.9959 / 0.9960 | 0.5387 | 1.325 | unchanged | 72% / 82% / 50% |
+| A: 27 C, PUE 1.10 | 0.9962 / 0.9962 | 0.3272 | 1.147 | unchanged | 83% / 83% / 62% |
+| B: 22 C, PUE 1.37 | 0.9933 / 0.9934 | 0.7615 | 1.517 | unchanged | 61% / 71% / 53% |
+| C: 27 C, PUE 1.37 | 0.9925 / 0.9925 | 0.7678 | 1.401 | unchanged | 64% / 66% / 57% |
+
+Every conclusion holds in every scenario. Only the base case matches all three things DataWorld reported (22 C switch, PUE ~1.1 in free cooling, 1.35 to 1.40 annually).
+
+<img src="figures/fig13_sensitivity.png" width="90%" alt="Sensitivity tests">
+
 ## Limitations
 
 The label is formula-based, not measured; humidity is not modelled; the switch at 22 C is sharp; the compressor line is calibrated on a Phoenix facility; IT load is simulated; the site check relies on one facility's reported figures. The `wind_speed_ms` column is in km/h (Open-Meteo default), with no effect on results.
@@ -95,7 +109,6 @@ The label is formula-based, not measured; humidity is not modelled; the switch a
 
 - Cooling equation replaced by a cited two-zone model with a step-by-step derivation (thesis 4.4)
 - Hypothesis made specific and testable (thesis 1.3)
-- Cross-validation, overfitting check, hyperparameter tuning and per-location results added (thesis 4.7, 6.2, 6.4)
+- Cross-validation, overfitting check, hyperparameter tuning, per-location results and sensitivity tests added (thesis 4.7, 6.2, 6.4, 6.6)
 - Site visit validation added (thesis 6.5); limitations expanded (thesis 8.2)
 
-**In progress:** sensitivity tests (27 C switch, free-cooling PUE 1.37).

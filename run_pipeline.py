@@ -12,6 +12,7 @@ Options:
     --refetch     download the weather again even if it exists
     --skip-cv     skip Step 6 (cross-validation is the slowest step)
     --tune        also run Step 11, hyperparameter tuning (about 5-15 minutes)
+    --sensitivity also run Step 12, sensitivity tests (about 1-2 minutes)
 """
 
 import argparse
@@ -21,7 +22,7 @@ import pandas as pd
 
 import config
 from src import (cost_carbon, evaluate, fetch_weather, generate_dataset, make_charts,
-                 preprocess, site_validation, train_models, tune_models, validate)
+                 preprocess, sensitivity, site_validation, train_models, tune_models, validate)
 
 
 def main():
@@ -29,6 +30,7 @@ def main():
     parser.add_argument("--refetch", action="store_true", help="download the weather again")
     parser.add_argument("--skip-cv", action="store_true", help="skip Step 6 (cross-validation)")
     parser.add_argument("--tune", action="store_true", help="also run Step 11, hyperparameter tuning")
+    parser.add_argument("--sensitivity", action="store_true", help="also run Step 12, sensitivity tests")
     args = parser.parse_args()
 
     start = time.time()
@@ -41,8 +43,10 @@ def main():
     if not args.skip_cv:
         steps.append(validate)
     steps += [site_validation, cost_carbon, make_charts]
-    if args.tune and not args.skip_cv:          # tuning compares against the Step 6 CV scores
+    if args.tune:
         steps.append(tune_models)
+    if args.sensitivity:
+        steps.append(sensitivity)
     for step in steps:
         t0 = time.time()
         step.run()

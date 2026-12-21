@@ -1,0 +1,5 @@
+Scenario,Mustang,Ilam,Kavre,Kathmandu,Pokhara,Hetauda
+"Base (22 C, PUE 1.10)",1.133,1.242,1.262,1.325,1.432,1.581
+A: switch 27 C,1.1,1.107,1.116,1.147,1.192,1.292
+B: free-cooling PUE 1.37,1.39,1.463,1.476,1.517,1.588,1.689
+C: 27 C and PUE 1.37,1.368,1.375,1.381,1.401,1.433,1.502

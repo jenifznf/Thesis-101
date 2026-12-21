@@ -1,0 +1,13 @@
+Scenario,Model,Test R2,MAE (kWh)
+"Base (22 C, PUE 1.10)",Linear Regression,0.5387,615.04
+"Base (22 C, PUE 1.10)",Random Forest,0.9959,34.26
+"Base (22 C, PUE 1.10)",XGBoost,0.996,34.57
+A: switch 27 C,Linear Regression,0.3272,306.51
+A: switch 27 C,Random Forest,0.9962,16.17
+A: switch 27 C,XGBoost,0.9962,16.26
+B: free-cooling PUE 1.37,Linear Regression,0.7615,403.37
+B: free-cooling PUE 1.37,Random Forest,0.9933,53.75
+B: free-cooling PUE 1.37,XGBoost,0.9934,54.23
+C: 27 C and PUE 1.37,Linear Regression,0.7678,212.87
+C: 27 C and PUE 1.37,Random Forest,0.9925,41.82
+C: 27 C and PUE 1.37,XGBoost,0.9925,42.09
